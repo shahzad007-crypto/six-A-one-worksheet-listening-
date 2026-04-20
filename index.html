@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE-3 Listening Practice - Unit 6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --oman-maroon: #800000;
+            --oman-gold: #D4AF37;
+            --oman-grey: #f4f4f4;
+            --ielts-red: #dc2626;
+        }
+        
+        /* Security Controls */
+        body {
+            background-color: var(--oman-grey);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none; 
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        .main-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-top: 10px solid var(--oman-maroon);
+        }
+
+        .header {
+            background: var(--oman-maroon);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f1f1f1;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1.2rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 700;
+            color: #555;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--oman-maroon);
+            border-bottom: 4px solid var(--oman-gold);
+        }
+
+        .content-panel {
+            display: none;
+            padding: 2.5rem;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .content-panel.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .instruction-box {
+            background: #fffdf5;
+            border-left: 5px solid var(--oman-gold);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"] {
+            border: none;
+            border-bottom: 2px solid #ccc;
+            padding: 4px 8px;
+            outline: none;
+            font-weight: bold;
+            color: var(--oman-maroon);
+            background: transparent;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--oman-maroon);
+        }
+
+        /* Results Display Card */
+        #final-results-card {
+            display: none;
+            background: #fff;
+            padding: 3rem;
+            text-align: center;
+            border-bottom: 5px solid var(--oman-gold);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border: 12px solid var(--ielts-red);
+            border-radius: 50%;
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem auto;
+            color: var(--ielts-red);
+            font-weight: 900;
+            font-size: 2.8rem;
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.2);
+            background-color: #fff;
+        }
+
+        .band-display {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--oman-maroon);
+            line-height: 1;
+        }
+
+        .submit-btn {
+            background-color: var(--oman-maroon);
+            color: white;
+            padding: 1rem 4rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            background-color: #600000;
+        }
+        
+        .inline-input { width: 140px !important; display: inline-block; }
+        .q-row { margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.1rem; }
+        .designer-box { border: 1px solid #eee; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; background: #fafafa; }
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" onpaste="return false;" oncut="return false;" onselectstart="return false;">
+
+    <div class="main-container">
+        <!-- Banner -->
+        <div class="header">
+            <div class="text-5xl mb-3">🇴🇲</div>
+            <h1 class="text-2xl font-bold tracking-widest uppercase">Listening Practice - Unit 6</h1>
+            <p class="opacity-80">University of Technology and Applied Sciences</p>
+            <p class="mt-4 font-bold text-gold" style="color: var(--oman-gold);">Muhammad Shahzad_UTAS_Ibra _ 2025-2026</p>
+        </div>
+
+        <!-- Results Card -->
+        <div id="final-results-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Practice Complete</h2>
+            <div class="score-circle">
+                <span id="circle-score">0 / 17</span>
+            </div>
+            <div class="text-xl font-semibold mt-6 text-gray-700 uppercase tracking-widest">Estimated IELTS Band</div>
+            <div class="band-display" id="band-text">0.0</div>
+            <p class="text-gray-500 my-6 italic">Answers are hidden to ensure test integrity.</p>
+            <button onclick="location.reload()" class="bg-gray-100 px-8 py-3 rounded-lg font-bold text-gray-600 hover:bg-gray-200 transition">Restart Session</button>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div id="nav-container" class="nav-tabs">
+            <button class="tab-btn active" onclick="openPart(0)">SECTION 1</button>
+            <button class="tab-btn" onclick="openPart(1)">SECTION 2</button>
+        </div>
+
+        <form id="exam-form">
+            <!-- SECTION 1 (Track 2.13) -->
+            <div id="part-0" class="content-panel active">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Questions 1–4: Note Completion</h2>
+                <div class="instruction-box">Complete the notes below. Write NO MORE THAN ONE WORD OR A NUMBER for each answer.</div>
+                
+                <h3 class="text-lg font-bold text-gray-800 mb-4 text-center border-b pb-2">Two Influential Designers</h3>
+                
+                <div class="designer-box">
+                    <p class="font-bold text-maroon mb-2">Louis Sullivan</p>
+                    <p class="q-row">An American architect who died in the year (1) <input type="text" id="q1" class="inline-input">.</p>
+                    <p class="q-row">He was one of the first to design tall skyscrapers using strong materials like concrete and (2) <input type="text" id="q2" class="inline-input">.</p>
+                    <p class="q-row">He is famous for the architectural rule that form must follow (3) <input type="text" id="q3" class="inline-input">.</p>
+                </div>
+
+                <div class="designer-box">
+                    <p class="font-bold text-maroon mb-2">Dieter Rams</p>
+                    <p class="q-row">Because he was deeply committed to his work, he created (4) <input type="text" id="q4" class="inline-input"> principles of good design.</p>
+                </div>
+
+                <h2 class="text-xl font-bold mt-10 mb-4" style="color: var(--oman-maroon);">Questions 5–8: True / False</h2>
+                <div class="instruction-box">Write TRUE if the statement agrees, FALSE if it contradicts.</div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <span>5. Louis Sullivan was one of the first architects to construct skyscrapers using concrete and steel.</span>
+                        <input type="text" id="q5" class="w-32 border-none text-center" placeholder="TRUE/FALSE">
+                    </div>
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <span>6. According to Sullivan's principle, a building's appearance should be based on the past.</span>
+                        <input type="text" id="q6" class="w-32 border-none text-center" placeholder="TRUE/FALSE">
+                    </div>
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <span>7. Dieter Rams is a German industrial designer who developed ten principles.</span>
+                        <input type="text" id="q7" class="w-32 border-none text-center" placeholder="TRUE/FALSE">
+                    </div>
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <span>8. Dieter Rams believed that good design should be as complex as possible.</span>
+                        <input type="text" id="q8" class="w-32 border-none text-center" placeholder="TRUE/FALSE">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2 (Track 2.14) -->
+            <div id="part-1" class="content-panel">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Questions 9–13: Short Answer</h2>
+                <div class="instruction-box">Write NO MORE THAN TWO WORDS for each answer.</div>
+                <div class="space-y-4">
+                    <p class="q-row">9. What is the profession of the guest speaker, Ana Fuentes?<br><input type="text" id="q9" class="w-full mt-1" placeholder="..."></p>
+                    <p class="q-row">10. Where was Ana when she received the assignment from her professor?<br><input type="text" id="q10" class="w-full mt-1" placeholder="..."></p>
+                    <p class="q-row">11. What specific object did her professor ask her to design and make?<br><input type="text" id="q11" class="w-full mt-1" placeholder="..."></p>
+                    <p class="q-row">12. What happened to her first prototype when she tried sitting on it?<br><input type="text" id="q12" class="w-full mt-1" placeholder="..."></p>
+                    <p class="q-row">13. According to Ana's second principle, what good design must make a product?<br><input type="text" id="q13" class="w-full mt-1" placeholder="..."></p>
+                </div>
+
+                <h2 class="text-xl font-bold mt-10 mb-4" style="color: var(--oman-maroon);">Questions 14–17: Note Completion</h2>
+                <div class="instruction-box">Write NO MORE THAN ONE WORD OR A NUMBER for each answer.</div>
+                <div class="bg-gray-50 p-6 rounded border leading-loose italic">
+                    <h4 class="font-bold mb-4 text-center">Principles of Good Design</h4>
+                    The most important principle is that a product must serve a useful (14) <input type="text" id="q14" class="inline-input">. 
+                    For her college assignment, Ana was allowed to use any (15) <input type="text" id="q15" class="inline-input"> she wanted.
+                    She spent several (16) <input type="text" id="q16" class="inline-input"> working on her first prototype.
+                    According to the expert Don Norman, well-designed products make the (17) <input type="text" id="q17" class="inline-input"> understandable.
+                </div>
+
+                <div class="text-center mt-12">
+                    <button type="button" onclick="submitExam()" class="submit-btn uppercase tracking-widest">Finish & Submit</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Security logic
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && (e.keyCode == 67 || e.keyCode == 86 || e.keyCode == 85 || e.keyCode == 73 || e.keyCode == 83 || e.keyCode == 65))) {
+                return false;
+            }
+        };
+
+        function openPart(idx) {
+            document.querySelectorAll('.content-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+            document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+            window.scrollTo(0,0);
+        }
+
+        const key = {
+            q1: "1924", q2: "steel", q3: "function", q4: "ten",
+            q5: "true", q6: "false", q7: "true", q8: "false",
+            q9: "designer", q10: "library", q11: "chair", q12: "broke", q13: "understandable",
+            q14: "function", q15: "materials", q16: "weeks", q17: "operation"
+        };
+
+        function calculateBand(s) {
+            if (s >= 16) return "9.0";
+            if (s >= 14) return "8.5";
+            if (s >= 12) return "8.0";
+            if (s >= 10) return "7.5";
+            if (s >= 8) return "7.0";
+            if (s >= 6) return "6.5";
+            if (s >= 5) return "6.0";
+            if (s >= 4) return "5.5";
+            if (s >= 3) return "5.0";
+            return "4.5";
+        }
+
+        function submitExam() {
+            let empty = 0;
+            for(let i=1; i<=17; i++) {
+                const el = document.getElementById('q'+i);
+                if (el && el.value.trim() === "") empty++;
+            }
+
+            if(!confirm(empty > 0 ? `You have ${empty} unanswered questions. Submit anyway?` : "Confirm final submission?")) return;
+
+            let score = 0;
+            for(let i=1; i<=17; i++) {
+                const el = document.getElementById('q'+i);
+                if(!el) continue;
+                const userVal = el.value.trim().toLowerCase();
+                const correct = key['q'+i].toLowerCase();
+                
+                // Allow fuzzy matching for longer answers
+                if(userVal === correct || (correct.length > 3 && userVal.includes(correct))) score++;
+            }
+            
+            document.getElementById('exam-form').style.display = 'none';
+            document.getElementById('nav-container').style.display = 'none';
+            
+            document.getElementById('circle-score').innerText = `${score} / 17`;
+            document.getElementById('band-text').innerText = calculateBand(score);
+            document.getElementById('final-results-card').style.display = 'block';
+            
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
